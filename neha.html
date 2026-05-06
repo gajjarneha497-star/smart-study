@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> StudyAI by Neha Gajjar – Smart Exam Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #06060b;
+    --bg2: #11121f;
+    --bg3: #181a2b;
+    --bg-gradient: radial-gradient(circle at top left, rgba(124,106,247,0.22), transparent 22%), radial-gradient(circle at top right, rgba(249,112,82,0.16), transparent 20%), radial-gradient(circle at 20% 90%, rgba(62,207,142,0.12), transparent 18%), linear-gradient(180deg, #08080d 0%, #101024 100%);
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #7c6af7;
+    --accent2: #f97052;
+    --accent3: #3ecf8e;
+    --text: #f4f3ff;
+    --text2: #a7a0d7;
+    --text3: #7b78a4;
+    --card: rgba(15,16,31,0.95);
+    --card2: rgba(24,26,43,0.95);
+    --glow: rgba(124,106,247,0.22);
+    --glow-strong: rgba(124,106,247,0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-gradient);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 20% 15%, rgba(124,106,247,0.18), transparent 18%), radial-gradient(circle at 80% 20%, rgba(249,112,82,0.14), transparent 15%), radial-gradient(circle at 50% 90%, rgba(62,207,142,0.1), transparent 16%);
+  }
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    position: fixed; left: 0; top: 0; height: 100vh; width: 220px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    z-index: 100; overflow-y: auto;
+    transition: transform 0.3s;
+  }
+  .brand {
+    padding: 24px 20px 20px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 20px;
+    background: linear-gradient(90deg, #8f7bff 15%, #ffffff 35%, #f8a36e 50%, #f97052 65%, #8f7bff 85%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: -0.5px;
+    animation: shine 3s ease-in-out infinite;
+    text-shadow: 0 0 8px rgba(255,255,255,0.35), 0 0 18px rgba(124,106,247,0.25);
+  }
+  .brand span { display: block; font-size: 10px; font-weight: 400; color: var(--text3); -webkit-text-fill-color: var(--text3); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+  nav { flex: 1; padding: 12px 0; }
+  .nav-section { padding: 8px 16px 4px; font-size: 10px; letter-spacing: 1.5px; color: var(--text3); text-transform: uppercase; font-weight: 500; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 20px;
+    color: var(--text2); font-size: 13.5px;
+    cursor: pointer; transition: all 0.2s;
+    border-left: 2px solid transparent;
+  }
+  .nav-item:hover { color: var(--text); background: rgba(124,106,247,0.08); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(124,106,247,0.1); }
+  .nav-item .ico { font-size: 16px; opacity: 0.7; width: 20px; text-align: center; }
+  .nav-item.active .ico { opacity: 1; }
+  .sidebar-footer { padding: 16px; border-top: 1px solid var(--border); }
+  #subjectSelect {
+    width: 100%; padding: 8px 10px; font-size: 12px;
+    background: var(--bg3); color: var(--text2);
+    border: 1px solid var(--border2); border-radius: 8px; cursor: pointer;
+  }
+
+  /* ── MAIN ── */
+  #main {
+    margin-left: 220px;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+  }
+  #topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 16px;
+    flex: 1;
+  }
+  #langSelect {
+    padding: 6px 12px; font-size: 12px;
+    background: var(--bg3); color: var(--text2);
+    border: 1px solid var(--border2); border-radius: 8px; cursor: pointer;
+  }
+  .content { padding: 32px; flex: 1; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeUp 0.3s ease; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border: 1px solid rgba(124,106,247,0.15);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(8,8,20,0.45), 0 0 30px rgba(124,106,247,0.08);
+  }
+  .card-sm { padding: 16px 20px; border-radius: 12px; }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 15px;
+    margin-bottom: 16px; color: var(--text);
+    text-shadow: 0 0 8px rgba(124,106,247,0.18);
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 0 18px rgba(124,106,247,0.28); }
+  .btn-primary:hover { background: #6a58e8; transform: translateY(-1px); box-shadow: 0 0 26px rgba(124,106,247,0.38); }
+  .btn-secondary { background: rgba(20,21,39,0.95); color: var(--text2); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); }
+  .btn-secondary:hover { color: var(--text); border-color: var(--accent); box-shadow: 0 0 16px rgba(124,106,247,0.18); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(124,106,247,0.12); box-shadow: inset 4px 0 20px rgba(124,106,247,0.12); }
+  #sidebar { background: rgba(12,12,24,0.98); box-shadow: 0 0 60px rgba(124,106,247,0.08); }
+  #topbar { background: rgba(8,8,18,0.92); box-shadow: 0 0 30px rgba(124,106,247,0.08); }
+  #langSelect, #subjectSelect, input[type=text], input[type=number], input[type=date], textarea, select {
+    background: rgba(15,16,29,0.95);
+    border-color: rgba(255,255,255,0.08);
+  }
+
+  /* ── FORM ELEMENTS ── */
+  label { font-size: 12px; color: var(--text2); margin-bottom: 6px; display: block; letter-spacing: 0.3px; }
+  input[type=text], input[type=number], input[type=date], textarea, select {
+    width: 100%; padding: 10px 14px;
+    background: var(--bg3); color: var(--text);
+    border: 1px solid var(--border2); border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    transition: border-color 0.2s; outline: none;
+    margin-bottom: 14px;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { min-height: 100px; resize: vertical; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 20px; border-radius: 10px; font-size: 14px; font-weight: 500;
+    cursor: pointer; border: none; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #6a58e8; transform: translateY(-1px); }
+  .btn-secondary { background: var(--bg3); color: var(--text2); border: 1px solid var(--border2); }
+  .btn-secondary:hover { color: var(--text); border-color: var(--accent); }
+  .btn-danger { background: rgba(249,112,82,0.15); color: var(--accent2); border: 1px solid rgba(249,112,82,0.3); }
+  .btn-success { background: rgba(62,207,142,0.15); color: var(--accent3); border: 1px solid rgba(62,207,142,0.3); }
+  .btn-sm { padding: 7px 14px; font-size: 13px; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  /* ── BADGES / PILLS ── */
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.3px;
+  }
+  .badge-purple { background: rgba(124,106,247,0.15); color: #9d8ff0; }
+  .badge-orange { background: rgba(249,112,82,0.15); color: #f97052; }
+  .badge-green { background: rgba(62,207,142,0.15); color: #3ecf8e; }
+  .badge-gray { background: var(--bg3); color: var(--text2); }
+
+  /* ── RESPONSE OUTPUT ── */
+  .output-box {
+    background: var(--bg3); border: 1px solid var(--border2); border-radius: 12px;
+    padding: 20px; margin-top: 16px; white-space: pre-wrap; font-size: 14px;
+    line-height: 1.8; color: var(--text); min-height: 60px; max-height: 500px;
+    overflow-y: auto; display: none;
+  }
+  .output-box.visible { display: block; }
+  .spinner {
+    display: inline-block; width: 16px; height: 16px;
+    border: 2px solid rgba(124,106,247,0.3); border-top-color: var(--accent);
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes shine {
+    0%, 100% { background-position: 0% 50%; }
+    45% { background-position: 100% 50%; }
+    55% { background-position: 95% 50%; }
+  }
+
+  /* ── SECTION: HOME DASHBOARD ── */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; position: relative; overflow: hidden;
+  }
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  }
+  .stat-card.s1::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .stat-card.s2::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .stat-card.s3::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .stat-card.s4::before { background: linear-gradient(90deg, #f0c27f, transparent); }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: var(--text); }
+  .stat-label { font-size: 12px; color: var(--text3); margin-top: 4px; }
+  .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .quick-card {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; cursor: pointer; transition: all 0.25s; text-align: center;
+  }
+  .quick-card:hover { border-color: var(--accent); transform: translateY(-3px); background: rgba(124,106,247,0.08); }
+  .quick-card .qico { font-size: 28px; margin-bottom: 10px; }
+  .quick-card .qlabel { font-size: 13px; font-weight: 500; color: var(--text); }
+  .quick-card .qdesc { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+  /* ── QUIZ ── */
+  .quiz-q {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 22px; margin-bottom: 16px;
+  }
+  .quiz-q .qnum { font-size: 11px; color: var(--text3); margin-bottom: 8px; letter-spacing: 0.5px; }
+  .quiz-q .qtext { font-size: 15px; font-weight: 500; margin-bottom: 16px; }
+  .option-btn {
+    display: block; width: 100%; text-align: left;
+    padding: 10px 16px; margin-bottom: 8px;
+    background: var(--bg3); color: var(--text2);
+    border: 1px solid var(--border2); border-radius: 10px;
+    cursor: pointer; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .option-btn:hover { border-color: var(--accent); color: var(--text); }
+  .option-btn.correct { background: rgba(62,207,142,0.15); color: var(--accent3); border-color: rgba(62,207,142,0.4); }
+  .option-btn.wrong { background: rgba(249,112,82,0.12); color: var(--accent2); border-color: rgba(249,112,82,0.3); }
+  .written-ans { display: none; }
+  .written-ans.show { display: block; }
+  .quiz-score {
+    background: linear-gradient(135deg, rgba(124,106,247,0.15), rgba(62,207,142,0.1));
+    border: 1px solid rgba(124,106,247,0.3); border-radius: 16px;
+    padding: 32px; text-align: center; display: none;
+  }
+  .score-big { font-family: 'Syne', sans-serif; font-size: 56px; font-weight: 800; color: var(--accent); }
+
+  /* ── FLASHCARDS ── */
+  .flashcard-wrap { perspective: 1000px; }
+  .flashcard {
+    width: 100%; min-height: 220px;
+    background: linear-gradient(135deg, var(--card), var(--card2));
+    border: 1px solid var(--border2); border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 32px; cursor: pointer;
+    position: relative; transition: all 0.3s;
+    font-size: 17px; font-weight: 500;
+  }
+  .flashcard:hover { border-color: var(--accent); }
+  .fc-side { position: absolute; top: 14px; right: 16px; }
+  .fc-nav { display: flex; align-items: center; gap: 16px; justify-content: center; margin-top: 16px; }
+  .fc-count { font-size: 13px; color: var(--text3); }
+
+  /* ── CHAT ── */
+  #chatMessages {
+    height: 380px; overflow-y: auto;
+    background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: 14px; padding: 20px; margin-bottom: 14px;
+  }
+  .chat-msg { margin-bottom: 16px; display: flex; gap: 10px; align-items: flex-start; }
+  .chat-msg.user { flex-direction: row-reverse; }
+  .msg-bubble {
+    max-width: 75%; padding: 10px 16px; border-radius: 16px; font-size: 14px; line-height: 1.6;
+  }
+  .chat-msg.user .msg-bubble { background: var(--accent); color: #fff; border-radius: 16px 16px 4px 16px; }
+  .chat-msg.bot .msg-bubble { background: var(--card2); color: var(--text); border-radius: 16px 16px 16px 4px; }
+  .msg-avatar {
+    width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .bot-av { background: rgba(124,106,247,0.2); }
+  .user-av { background: rgba(249,112,82,0.2); }
+  .chat-input-row { display: flex; gap: 10px; }
+  .chat-input-row input { margin-bottom: 0; flex: 1; }
+
+  /* ── MIND MAP ── */
+  #mindmapCanvas {
+    width: 100%; min-height: 340px;
+    background: var(--bg3); border: 1px solid var(--border2); border-radius: 16px;
+    overflow: hidden; position: relative;
+  }
+  #mindmapSvg { width: 100%; height: 340px; }
+
+  /* ── PLAN ── */
+  .plan-day {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 12px; display: flex; gap: 20px; align-items: flex-start;
+  }
+  .plan-daynum {
+    min-width: 48px; height: 48px; border-radius: 12px;
+    background: rgba(124,106,247,0.15); border: 1px solid rgba(124,106,247,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 14px; color: var(--accent);
+  }
+  .plan-body { flex: 1; }
+  .plan-date { font-size: 12px; color: var(--text3); margin-bottom: 6px; }
+  .plan-topics { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .plan-tip { font-size: 12px; color: var(--accent3); }
+
+  /* ── LEADERBOARD ── */
+  .lb-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 18px; border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .lb-row:hover { background: rgba(255,255,255,0.02); }
+  .lb-rank {
+    width: 32px; text-align: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px;
+  }
+  .lb-rank.gold { color: #f0c27f; }
+  .lb-rank.silver { color: #b0b0c8; }
+  .lb-rank.bronze { color: #c87d52; }
+  .lb-name { flex: 1; font-weight: 500; font-size: 14px; }
+  .lb-pct { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: var(--accent); }
+  .lb-subject { font-size: 12px; color: var(--text3); }
+
+  /* ── INTERVIEW ── */
+  #interviewBox {
+    background: var(--bg3); border: 1px solid var(--border2); border-radius: 14px;
+    padding: 24px; margin-bottom: 16px; min-height: 120px;
+  }
+  .int-q { font-size: 16px; font-weight: 500; color: var(--text); margin-bottom: 12px; }
+  .int-fb {
+    border-left: 3px solid var(--accent3); padding-left: 16px;
+    color: var(--text2); font-size: 14px; margin-top: 16px;
+  }
+
+  /* ── WORD OF DAY ── */
+  .word-card {
+    background: linear-gradient(135deg, rgba(124,106,247,0.1), rgba(249,112,82,0.05));
+    border: 1px solid rgba(124,106,247,0.25); border-radius: 20px;
+    padding: 32px; margin-bottom: 20px;
+  }
+  .word-main { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: var(--text); }
+  .word-pron { font-size: 15px; color: var(--accent); font-style: italic; margin: 4px 0; }
+  .word-type { margin-bottom: 16px; }
+  .word-meaning { font-size: 15px; color: var(--text); margin: 12px 0 8px; }
+  .word-example { font-size: 14px; color: var(--text2); font-style: italic; }
+
+  /* ── FORMULA ── */
+  .formula-card {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; margin-bottom: 12px;
+  }
+  .formula-name { font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .formula-eq {
+    font-family: 'Courier New', monospace; font-size: 20px; color: var(--accent);
+    background: rgba(124,106,247,0.1); padding: 10px 16px; border-radius: 8px;
+    margin-bottom: 10px; display: inline-block;
+  }
+  .formula-meta { font-size: 13px; color: var(--text2); }
+
+  /* ── CHALLENGE ── */
+  .challenge-card {
+    background: linear-gradient(135deg, rgba(249,112,82,0.1), rgba(124,106,247,0.08));
+    border: 1px solid rgba(249,112,82,0.25); border-radius: 20px;
+    padding: 28px; margin-bottom: 20px;
+  }
+  .xp-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(240,194,127,0.15); color: #f0c27f;
+    border: 1px solid rgba(240,194,127,0.3); padding: 4px 12px;
+    border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px;
+  }
+
+  /* ── COMPARE ── */
+  .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+  .compare-col { background: var(--card2); border: 1px solid var(--border2); border-radius: 16px; padding: 20px; }
+  .diff-row {
+    display: grid; grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 12px; padding: 12px; border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .diff-row:last-child { border-bottom: none; }
+  .diff-aspect { color: var(--text3); font-weight: 500; }
+
+  /* ── MNEMONIC ── */
+  .mnem-block {
+    background: var(--card2); border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0; padding: 16px 20px; margin-bottom: 12px;
+  }
+  .mnem-label { font-size: 11px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .mnem-text { font-size: 14px; color: var(--text); }
+
+  /* ── EXPLAIN ── */
+  .explain-levels { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .level-btn {
+    padding: 7px 16px; border-radius: 20px; font-size: 13px; cursor: pointer;
+    background: var(--bg3); color: var(--text2); border: 1px solid var(--border2); transition: all 0.2s;
+  }
+  .level-btn.active { background: rgba(124,106,247,0.2); color: var(--accent); border-color: rgba(124,106,247,0.4); }
+
+  /* ── GROUP NOTES ── */
+  .note-item {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 10px;
+  }
+  .note-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .note-avatar {
+    width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; background: rgba(124,106,247,0.2); color: var(--accent);
+  }
+  .note-name { font-weight: 500; font-size: 14px; }
+  .note-time { font-size: 12px; color: var(--text3); margin-left: auto; }
+  .note-text { font-size: 14px; color: var(--text2); line-height: 1.6; }
+  .note-subj { font-size: 11px; color: var(--text3); margin-top: 6px; }
+
+  /* ── EXAM PREDICTOR ── */
+  .hot-topic {
+    display: flex; gap: 16px; align-items: flex-start;
+    background: var(--card2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; margin-bottom: 10px;
+  }
+  .topic-pct {
+    min-width: 56px; text-align: center;
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: var(--accent2);
+  }
+  .pct-bar {
+    width: 100%; height: 4px; background: var(--bg3); border-radius: 2px; margin-top: 4px;
+  }
+  .pct-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  /* ── CALCULATOR ── */
+  .calc-result {
+    background: var(--card2); border: 1px solid var(--border2); border-radius: 14px;
+    padding: 20px; margin-top: 16px; display: none;
+  }
+  .calc-result.visible { display: block; }
+  .calc-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .calc-row:last-child { border-bottom: none; }
+  .calc-val { font-weight: 600; color: var(--accent); }
+
+  /* ── PREV YEAR ── */
+  .pyq-item {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; margin-bottom: 10px;
+  }
+  .pyq-header { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+  .pyq-year { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; color: var(--accent); }
+  .pyq-q { font-size: 14px; color: var(--text); margin-bottom: 8px; font-weight: 500; }
+  .pyq-ans { font-size: 13px; color: var(--text2); }
+
+  /* ── SEPARATOR ── */
+  .section-head {
+    font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .section-sub { font-size: 14px; color: var(--text3); margin-bottom: 28px; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* ── OCR ── */
+  .ocr-drop {
+    border: 2px dashed var(--border2); border-radius: 16px;
+    padding: 48px 24px; text-align: center; cursor: pointer; transition: all 0.3s;
+    color: var(--text3);
+  }
+  .ocr-drop:hover { border-color: var(--accent); color: var(--text2); background: rgba(124,106,247,0.05); }
+  .ocr-drop .ico { font-size: 48px; margin-bottom: 12px; display: block; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--card); border: 1px solid var(--border2);
+    color: var(--text); padding: 12px 20px; border-radius: 12px;
+    font-size: 14px; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s; z-index: 999; max-width: 300px;
+  }
+  #toast.show { opacity: 1; }
+  #toast.success { border-color: rgba(62,207,142,0.4); }
+  #toast.error { border-color: rgba(249,112,82,0.4); }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    #sidebar { transform: translateX(-220px); }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    .stat-grid { grid-template-columns: repeat(2,1fr); }
+    .form-row { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    #menuBtn { display: flex !important; }
+  }
+  #menuBtn { display: none; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside id="sidebar">
+  <div class="brand">StudyAI by Neha Gajjar <span>exam prep platform</span></div>
+  <nav>
+    <div class="nav-section">Core</div>
+    <div class="nav-item active" data-sec="home" onclick="showSection('home', this)">
+      <span class="ico">🏠</span> Dashboard
+    </div>
+    <div class="nav-item" data-sec="cheatsheet" onclick="showSection('cheatsheet', this)">
+      <span class="ico">📄</span> Cheat Sheet
+    </div>
+    <div class="nav-item" data-sec="quiz" onclick="showSection('quiz', this)">
+      <span class="ico">📝</span> Quiz
+    </div>
+    <div class="nav-item" data-sec="flashcards" onclick="showSection('flashcards', this)">
+      <span class="ico">🃏</span> Flashcards
+    </div>
+    <div class="nav-item" data-sec="chat" onclick="showSection('chat', this)">
+      <span class="ico">💬</span> AI Chat
+    </div>
+    <div class="nav-section">Tools</div>
+    <div class="nav-item" data-sec="explain" onclick="showSection('explain', this)">
+      <span class="ico">💡</span> Explain Concept
+    </div>
+    <div class="nav-item" data-sec="mnemonic" onclick="showSection('mnemonic', this)">
+      <span class="ico">🧠</span> Mnemonic
+    </div>
+    <div class="nav-item" data-sec="compare" onclick="showSection('compare', this)">
+      <span class="ico">⚖️</span> Compare
+    </div>
+    <div class="nav-item" data-sec="summarize" onclick="showSection('summarize', this)">
+      <span class="ico">📌</span> Summarize
+    </div>
+    <div class="nav-item" data-sec="formula" onclick="showSection('formula', this)">
+      <span class="ico">🔢</span> Formula Finder
+    </div>
+    <div class="nav-item" data-sec="doubt" onclick="showSection('doubt', this)">
+      <span class="ico">🙋</span> Doubt Solver
+    </div>
+    <div class="nav-section">Exam</div>
+    <div class="nav-item" data-sec="plan" onclick="showSection('plan', this)">
+      <span class="ico">📅</span> Study Plan
+    </div>
+    <div class="nav-item" data-sec="predictor" onclick="showSection('predictor', this)">
+      <span class="ico">🎯</span> Exam Predictor
+    </div>
+    <div class="nav-item" data-sec="pyq" onclick="showSection('pyq', this)">
+      <span class="ico">🗂️</span> Prev Year Qs
+    </div>
+    <div class="nav-item" data-sec="interview" onclick="showSection('interview', this)">
+      <span class="ico">🎤</span> Mock Interview
+    </div>
+    <div class="nav-item" data-sec="mindmap" onclick="showSection('mindmap', this)">
+      <span class="ico">🗺️</span> Mind Map
+    </div>
+    <div class="nav-section">More</div>
+    <div class="nav-item" data-sec="challenge" onclick="showSection('challenge', this)">
+      <span class="ico">⚡</span> Daily Challenge
+    </div>
+    <div class="nav-item" data-sec="wordofday" onclick="showSection('wordofday', this)">
+      <span class="ico">📖</span> Word of Day
+    </div>
+    <div class="nav-item" data-sec="goals" onclick="showSection('goals', this)">
+      <span class="ico">🚀</span> AI Goals
+    </div>
+    <div class="nav-item" data-sec="ocr" onclick="showSection('ocr', this)">
+      <span class="ico">📷</span> OCR Scan
+    </div>
+    <div class="nav-item" data-sec="groupnotes" onclick="showSection('groupnotes', this)">
+      <span class="ico">👥</span> Group Notes
+    </div>
+    <div class="nav-item" data-sec="leaderboard" onclick="showSection('leaderboard', this)">
+      <span class="ico">🏆</span> Leaderboard
+    </div>
+    <div class="nav-item" data-sec="calc" onclick="showSection('calc', this)">
+      <span class="ico">🧮</span> Calculator
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <label>Active Subject</label>
+    <select id="subjectSelect" onchange="switchSubject(this.value)">
+      <option value="">No subject loaded</option>
+    </select>
+  </div>
+</aside>
+
+<!-- ── MAIN ── -->
+<main id="main">
+  <div id="topbar">
+    <button id="menuBtn" class="btn btn-secondary btn-sm" onclick="toggleSidebar()">☰ Menu</button>
+    <span class="page-title" id="pageTitle">Dashboard</span>
+    <select id="langSelect">
+      <option value="en">🇬🇧 English</option>
+      <option value="hi">🇮🇳 Hindi</option>
+      <option value="gu">🇮🇳 Gujarati</option>
+    </select>
+  </div>
+
+  <div class="content">
+
+    <!-- ══════════════════ HOME ══════════════════ -->
+    <div id="sec-home" class="section active">
+      <div class="section-head">Welcome back! 👋</div>
+      <div class="section-sub">Your smart exam preparation dashboard</div>
+      <div class="stat-grid">
+        <div class="stat-card s1"><div class="stat-num" id="statSubjects">0</div><div class="stat-label">Subjects Loaded</div></div>
+        <div class="stat-card s2"><div class="stat-num" id="statQuizzes">0</div><div class="stat-label">Quizzes Taken</div></div>
+        <div class="stat-card s3"><div class="stat-num" id="statCards">0</div><div class="stat-label">Cards Reviewed</div></div>
+        <div class="stat-card s4"><div class="stat-num" id="statBest">—</div><div class="stat-label">Best Score</div></div>
+      </div>
+      <div class="card" style="margin-bottom:24px">
+        <div class="card-title">Quick Actions</div>
+        <div class="quick-grid">
+          <div class="quick-card" onclick="showSection('cheatsheet', null)">
+            <div class="qico">📄</div>
+            <div class="qlabel">Upload Syllabus</div>
+            <div class="qdesc">Generate cheat sheet</div>
+          </div>
+          <div class="quick-card" onclick="showSection('quiz', null); generateQuiz()">
+            <div class="qico">📝</div>
+            <div class="qlabel">Start Quiz</div>
+            <div class="qdesc">Test your knowledge</div>
+          </div>
+          <div class="quick-card" onclick="showSection('flashcards', null); generateFlashcards()">
+            <div class="qico">🃏</div>
+            <div class="qlabel">Flashcards</div>
+            <div class="qdesc">Quick revision</div>
+          </div>
+          <div class="quick-card" onclick="showSection('challenge', null); loadChallenge()">
+            <div class="qico">⚡</div>
+            <div class="qlabel">Daily Challenge</div>
+            <div class="qdesc">Earn XP points</div>
+          </div>
+          <div class="quick-card" onclick="showSection('predictor', null)">
+            <div class="qico">🎯</div>
+            <div class="qlabel">Predict Exam</div>
+            <div class="qdesc">Hot topics analysis</div>
+          </div>
+          <div class="quick-card" onclick="showSection('wordofday', null); loadWordOfDay()">
+            <div class="qico">📖</div>
+            <div class="qlabel">Word of Day</div>
+            <div class="qdesc">Boost vocabulary</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ CHEAT SHEET ══════════════════ -->
+    <div id="sec-cheatsheet" class="section">
+      <div class="section-head">📄 Cheat Sheet Generator</div>
+      <div class="section-sub">Upload syllabus PDF, image or text file</div>
+      <form id="cheatForm" onsubmit="submitCheatSheet(event)">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Upload Syllabus</div>
+            <label>Subject Name</label>
+            <input type="text" id="csSubjectName" placeholder="e.g. Physics Chapter 5" required>
+            <label>Syllabus File (PDF / Image / TXT)</label>
+            <input type="file" id="csFile" accept=".pdf,.png,.jpg,.jpeg,.txt" style="padding:8px;cursor:pointer" required>
+            <br>
+            <button type="submit" class="btn btn-primary" id="csBtn">
+              <span id="csBtnTxt">✨ Generate Cheat Sheet</span>
+            </button>
+          </div>
+          <div class="card">
+            <div class="card-title">Tips</div>
+            <p style="font-size:13px;color:var(--text2);line-height:2">
+              ✅ Upload clear PDF syllabus<br>
+              ✅ Images of handwritten notes work too<br>
+              ✅ AI extracts top 10 topics<br>
+              ✅ Generates MCQs automatically<br>
+              ✅ Creates quick cheat sheet<br>
+              ✅ Switch between subjects anytime
+            </p>
+          </div>
+        </div>
+      </form>
+      <div id="csOutput" class="output-box"></div>
+    </div>
+
+    <!-- ══════════════════ QUIZ ══════════════════ -->
+    <div id="sec-quiz" class="section">
+      <div class="section-head">📝 Smart Quiz</div>
+      <div class="section-sub">AI-generated questions from your syllabus</div>
+      <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="generateQuiz()" id="quizGenBtn">🎲 Generate New Quiz</button>
+        <button class="btn btn-secondary" onclick="submitQuiz()" id="quizSubmitBtn" style="display:none">✅ Submit Quiz</button>
+      </div>
+      <div id="quizContainer"></div>
+      <div class="quiz-score" id="quizScore">
+        <div class="score-big" id="scoreNum">0/8</div>
+        <div style="font-size:16px;color:var(--text2);margin:12px 0" id="scoreMsg">Keep practicing!</div>
+        <button class="btn btn-primary" onclick="generateQuiz()" style="margin-top:16px">Try Again</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════ FLASHCARDS ══════════════════ -->
+    <div id="sec-flashcards" class="section">
+      <div class="section-head">🃏 Flashcards</div>
+      <div class="section-sub">Flip cards to test your recall</div>
+      <button class="btn btn-primary" onclick="generateFlashcards()" style="margin-bottom:24px" id="fcGenBtn">🃏 Generate Flashcards</button>
+      <div id="flashcardArea" style="max-width:560px;margin:0 auto">
+        <div class="flashcard-wrap">
+          <div class="flashcard" id="fcCard" onclick="flipCard()">
+            <div>Click "Generate Flashcards" to start</div>
+          </div>
+        </div>
+        <div class="fc-nav">
+          <button class="btn btn-secondary btn-sm" onclick="prevCard()">← Prev</button>
+          <span class="fc-count" id="fcCount">0/0</span>
+          <button class="btn btn-secondary btn-sm" onclick="nextCard()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ CHAT ══════════════════ -->
+    <div id="sec-chat" class="section">
+      <div class="section-head">💬 AI Study Chat</div>
+      <div class="section-sub">Ask anything about your syllabus</div>
+      <div class="card" style="max-width:720px">
+        <div id="chatMessages">
+          <div class="chat-msg bot">
+            <div class="msg-avatar bot-av">🤖</div>
+            <div class="msg-bubble">Hey! Upload a syllabus and then ask me anything about it. I can explain topics, solve doubts, and help you prepare! 📚</div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Ask a question about your syllabus..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="btn btn-primary" onclick="sendChat()">Send →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ EXPLAIN ══════════════════ -->
+    <div id="sec-explain" class="section">
+      <div class="section-head">💡 Explain Concept</div>
+      <div class="section-sub">Get any topic explained at your level</div>
+      <div class="card" style="max-width:680px">
+        <label>Topic to Explain</label>
+        <input type="text" id="explainTopic" placeholder="e.g. Photosynthesis, Newton's Laws, Recursion...">
+        <label>Explanation Level</label>
+        <div class="explain-levels">
+          <button class="level-btn active" data-level="simple" onclick="setLevel('simple',this)">🧒 Simple (ELI10)</button>
+          <button class="level-btn" data-level="medium" onclick="setLevel('medium',this)">🎓 Medium (College)</button>
+          <button class="level-btn" data-level="expert" onclick="setLevel('expert',this)">🔬 Expert (Deep Dive)</button>
+        </div>
+        <button class="btn btn-primary" onclick="explainConcept()" id="explainBtn">💡 Explain Now</button>
+        <div id="explainOutput" class="output-box"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ MNEMONIC ══════════════════ -->
+    <div id="sec-mnemonic" class="section">
+      <div class="section-head">🧠 Mnemonic Creator</div>
+      <div class="section-sub">Memory tricks that actually work</div>
+      <div class="card" style="max-width:680px">
+        <label>Topic / Concept</label>
+        <input type="text" id="mnemTopic" placeholder="e.g. Types of rocks, OSI Layers, BODMAS...">
+        <button class="btn btn-primary" onclick="createMnemonic()" id="mnemBtn">🧠 Create Memory Tricks</button>
+        <div id="mnemOutput" style="margin-top:20px"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ COMPARE ══════════════════ -->
+    <div id="sec-compare" class="section">
+      <div class="section-head">⚖️ Concept Comparison</div>
+      <div class="section-sub">Side-by-side deep comparison</div>
+      <div class="card" style="max-width:680px">
+        <div class="form-row">
+          <div><label>Concept 1</label><input type="text" id="cmp1" placeholder="e.g. TCP"></div>
+          <div><label>Concept 2</label><input type="text" id="cmp2" placeholder="e.g. UDP"></div>
+        </div>
+        <button class="btn btn-primary" onclick="compareConceptsFn()" id="cmpBtn">⚖️ Compare</button>
+        <div id="cmpOutput" style="margin-top:20px"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ SUMMARIZE ══════════════════ -->
+    <div id="sec-summarize" class="section">
+      <div class="section-head">📌 Text Summarizer</div>
+      <div class="section-sub">Paste any text and get a crisp summary</div>
+      <div class="card" style="max-width:680px">
+        <label>Paste Your Text</label>
+        <textarea id="sumText" placeholder="Paste notes, paragraphs or any study material here..." style="min-height:160px"></textarea>
+        <label>Summary Style</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+          <button class="level-btn active" data-style="short" onclick="setSumStyle('short',this)">🎯 Short</button>
+          <button class="level-btn" data-style="bullet" onclick="setSumStyle('bullet',this)">▸ Bullets</button>
+          <button class="level-btn" data-style="detailed" onclick="setSumStyle('detailed',this)">📋 Detailed</button>
+          <button class="level-btn" data-style="exam" onclick="setSumStyle('exam',this)">📝 Exam Points</button>
+        </div>
+        <button class="btn btn-primary" onclick="summarizeText()" id="sumBtn">📌 Summarize</button>
+        <div id="sumOutput" class="output-box"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ FORMULA ══════════════════ -->
+    <div id="sec-formula" class="section">
+      <div class="section-head">🔢 Formula Finder</div>
+      <div class="section-sub">All important formulas for any subject</div>
+      <div class="card card-sm" style="max-width:680px;margin-bottom:20px">
+        <div style="display:flex;gap:12px">
+          <input type="text" id="formulaSubject" placeholder="e.g. Physics, Maths, Chemistry..." style="margin-bottom:0">
+          <button class="btn btn-primary" onclick="findFormulas()" id="formulaBtn" style="white-space:nowrap">🔍 Find Formulas</button>
+        </div>
+      </div>
+      <div id="formulaOutput"></div>
+    </div>
+
+    <!-- ══════════════════ DOUBT SOLVER ══════════════════ -->
+    <div id="sec-doubt" class="section">
+      <div class="section-head">🙋 Doubt Solver</div>
+      <div class="section-sub">Get clear explanations with examples and memory tricks</div>
+      <div class="card" style="max-width:680px">
+        <label>Your Doubt</label>
+        <textarea id="doubtText" placeholder="Type your doubt or question here..."></textarea>
+        <button class="btn btn-primary" onclick="solveDoubt()" id="doubtBtn">🙋 Solve My Doubt</button>
+        <div id="doubtOutput" class="output-box"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ PLAN ══════════════════ -->
+    <div id="sec-plan" class="section">
+      <div class="section-head">📅 Study Plan Generator</div>
+      <div class="section-sub">Personalized day-by-day study schedule</div>
+      <div class="card card-sm" style="max-width:680px;margin-bottom:24px">
+        <div class="form-row">
+          <div><label>Exam Date</label><input type="date" id="planDate"></div>
+          <div><label>Hours per Day</label><input type="number" id="planHours" value="3" min="1" max="12"></div>
+        </div>
+        <button class="btn btn-primary" onclick="generatePlan()" id="planBtn">📅 Generate Study Plan</button>
+      </div>
+      <div id="planOutput"></div>
+    </div>
+
+    <!-- ══════════════════ PREDICTOR ══════════════════ -->
+    <div id="sec-predictor" class="section">
+      <div class="section-head">🎯 Exam Predictor</div>
+      <div class="section-sub">AI-powered hot topic analysis</div>
+      <div class="card card-sm" style="max-width:680px;margin-bottom:24px">
+        <div class="form-row">
+          <div><label>Subject</label><input type="text" id="predSubject" placeholder="e.g. Computer Networks"></div>
+          <div>
+            <label>Exam Type</label>
+            <select id="predType">
+              <option value="university">University Exam</option>
+              <option value="board">Board Exam</option>
+              <option value="competitive">Competitive Exam</option>
+              <option value="interview">Technical Interview</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="predictExam()" id="predBtn">🎯 Predict Hot Topics</button>
+      </div>
+      <div id="predOutput"></div>
+    </div>
+
+    <!-- ══════════════════ PREV YEAR Qs ══════════════════ -->
+    <div id="sec-pyq" class="section">
+      <div class="section-head">🗂️ Previous Year Questions</div>
+      <div class="section-sub">Practice with realistic exam questions</div>
+      <div class="card card-sm" style="max-width:680px;margin-bottom:24px">
+        <div style="display:flex;gap:12px">
+          <input type="text" id="pyqSubject" placeholder="Enter subject name..." style="margin-bottom:0">
+          <button class="btn btn-primary" onclick="loadPyq()" id="pyqBtn" style="white-space:nowrap">📥 Load Questions</button>
+        </div>
+      </div>
+      <div id="pyqOutput"></div>
+    </div>
+
+    <!-- ══════════════════ INTERVIEW ══════════════════ -->
+    <div id="sec-interview" class="section">
+      <div class="section-head">🎤 Mock Interview</div>
+      <div class="section-sub">Simulate a real exam/job interview</div>
+      <div class="grid-2">
+        <div>
+          <div class="card card-sm" style="margin-bottom:20px">
+            <label>Subject / Topic</label>
+            <input type="text" id="intSubject" placeholder="e.g. Data Structures">
+            <button class="btn btn-primary" onclick="startInterview()" id="intStartBtn">🎤 Start Interview</button>
+          </div>
+          <div id="interviewBox">
+            <p style="color:var(--text3);font-size:14px">Start an interview session above</p>
+          </div>
+          <div id="intAnswerArea" style="display:none;margin-top:16px">
+            <textarea id="intAnswer" placeholder="Type your answer here..."></textarea>
+            <button class="btn btn-primary" onclick="submitInterviewAnswer()">Submit Answer →</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Interview Tips</div>
+          <p style="font-size:13px;color:var(--text2);line-height:2.2">
+            💬 Answer clearly and concisely<br>
+            📚 Use examples from your syllabus<br>
+            🔄 Ask for clarification if needed<br>
+            ⏱️ Keep answers under 2 minutes<br>
+            ✅ End with a summary<br>
+            🎯 Connect to real-world scenarios
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ MIND MAP ══════════════════ -->
+    <div id="sec-mindmap" class="section">
+      <div class="section-head">🗺️ Mind Map Generator</div>
+      <div class="section-sub">Visual topic breakdown</div>
+      <div class="card card-sm" style="max-width:680px;margin-bottom:20px">
+        <div style="display:flex;gap:12px">
+          <input type="text" id="mmTopic" placeholder="Enter a topic to map..." style="margin-bottom:0">
+          <button class="btn btn-primary" onclick="generateMindMap()" id="mmBtn" style="white-space:nowrap">🗺️ Generate</button>
+        </div>
+      </div>
+      <div id="mindmapCanvas"><svg id="mindmapSvg"></svg></div>
+    </div>
+
+    <!-- ══════════════════ CHALLENGE ══════════════════ -->
+    <div id="sec-challenge" class="section">
+      <div class="section-head">⚡ Daily Challenge</div>
+      <div class="section-sub">Answer today's challenge to earn XP</div>
+      <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+        <button class="btn btn-secondary btn-sm" onclick="loadChallenge('easy')">🟢 Easy</button>
+        <button class="btn btn-secondary btn-sm" onclick="loadChallenge('medium')">🟡 Medium</button>
+        <button class="btn btn-danger btn-sm" onclick="loadChallenge('hard')">🔴 Hard</button>
+      </div>
+      <div id="challengeOutput" style="max-width:680px"></div>
+    </div>
+
+    <!-- ══════════════════ WORD OF DAY ══════════════════ -->
+    <div id="sec-wordofday" class="section">
+      <div class="section-head">📖 Word of the Day</div>
+      <div class="section-sub">Expand your vocabulary daily</div>
+      <div style="display:flex;gap:12px;margin-bottom:20px;max-width:560px">
+        <input type="text" id="wodInput" placeholder="Search a specific word or leave blank for random..." style="margin-bottom:0">
+        <button class="btn btn-primary" onclick="loadWordOfDay()" id="wodBtn" style="white-space:nowrap">📖 Get Word</button>
+      </div>
+      <div id="wodOutput" style="max-width:560px"></div>
+    </div>
+
+    <!-- ══════════════════ AI GOALS ══════════════════ -->
+    <div id="sec-goals" class="section">
+      <div class="section-head">🚀 AI Goals Planner</div>
+      <div class="section-sub">Turn your study goals into action</div>
+      <div class="card" style="max-width:680px">
+        <label>Your Goal</label>
+        <textarea id="goalText" placeholder="e.g. Score 90% in exams this semester, Master Data Structures in 30 days..."></textarea>
+        <label>Timeline (days)</label>
+        <input type="number" id="goalDays" value="30" min="7" max="365">
+        <button class="btn btn-primary" onclick="generateGoals()" id="goalBtn">🚀 Create My Plan</button>
+        <div id="goalOutput" style="margin-top:20px"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ OCR SCAN ══════════════════ -->
+    <div id="sec-ocr" class="section">
+      <div class="section-head">📷 OCR Scan</div>
+      <div class="section-sub">Extract text from handwritten notes</div>
+      <div class="card" style="max-width:680px">
+        <div class="ocr-drop" id="ocrDrop" onclick="document.getElementById('ocrFile').click()">
+          <span class="ico">📷</span>
+          <div style="font-size:15px;margin-bottom:4px">Click to upload handwritten notes image</div>
+          <div style="font-size:13px">PNG, JPG supported</div>
+        </div>
+        <input type="file" id="ocrFile" accept=".png,.jpg,.jpeg" style="display:none" onchange="scanOcr(this)">
+        <div id="ocrOutput" class="output-box"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ GROUP NOTES ══════════════════ -->
+    <div id="sec-groupnotes" class="section">
+      <div class="section-head">👥 Group Notes</div>
+      <div class="section-sub">Share and read notes with classmates</div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Add a Note</div>
+          <label>Your Name</label>
+          <input type="text" id="gnName" placeholder="Your name">
+          <label>Subject</label>
+          <input type="text" id="gnSubject" placeholder="Subject">
+          <label>Note</label>
+          <textarea id="gnNote" placeholder="Write your note..."></textarea>
+          <button class="btn btn-primary" onclick="postGroupNote()">📤 Share Note</button>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <span style="font-weight:600">Recent Notes</span>
+            <button class="btn btn-secondary btn-sm" onclick="loadGroupNotes()">🔄 Refresh</button>
+          </div>
+          <div id="gnOutput"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ LEADERBOARD ══════════════════ -->
+    <div id="sec-leaderboard" class="section">
+      <div class="section-head">🏆 Leaderboard</div>
+      <div class="section-sub">Top quiz performers</div>
+      <div class="card" style="max-width:600px;padding:0;overflow:hidden">
+        <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+          <span class="card-title" style="margin:0">Top Scores</span>
+          <button class="btn btn-secondary btn-sm" onclick="loadLeaderboard()">🔄 Refresh</button>
+        </div>
+        <div id="lbOutput"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ CALCULATOR ══════════════════ -->
+    <div id="sec-calc" class="section">
+      <div class="section-head">🧮 Marks Calculator</div>
+      <div class="section-sub">Calculate passing marks and important chapters</div>
+      <div class="card" style="max-width:560px">
+        <label>Subject Name</label>
+        <input type="text" id="calcSubject" placeholder="e.g. Mathematics">
+        <div class="form-row">
+          <div><label>Total Marks</label><input type="number" id="calcMarks" placeholder="100" min="1"></div>
+          <div><label>Total Chapters</label><input type="number" id="calcChaps" placeholder="10" min="1"></div>
+        </div>
+        <button class="btn btn-primary" onclick="calculateMarks()">🧮 Calculate</button>
+        <div class="calc-result" id="calcResult">
+          <div class="calc-row"><span>Subject</span><span class="calc-val" id="crSubject">—</span></div>
+          <div class="calc-row"><span>Pass Marks (35%)</span><span class="calc-val" id="crPass">—</span></div>
+          <div class="calc-row"><span>Total Marks</span><span class="calc-val" id="crTotal">—</span></div>
+          <div class="calc-row"><span>Important Chapters (top 50%)</span><span class="calc-val" id="crChaps">—</span></div>
+          <div class="calc-row"><span>Distinction Marks (75%)</span><span class="calc-val" id="crDist">—</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<div id="toast"></div>
+
+<script>
+// ── STATE ──
+let currentLang = 'en';
+let explainLevel = 'simple';
+let sumStyle = 'short';
+let flashcards = [], fcIndex = 0, fcFlipped = false;
+let quizData = [], quizAnswers = {};
+let interviewSession = 'session_' + Date.now();
+let stats = JSON.parse(localStorage.getItem('studyai_stats') || '{"quizzes":0,"cards":0,"best":"—"}');
+
+// ── UI HELPERS ──
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+  else {
+    const found = document.querySelector('[data-sec="' + id + '"]');
+    if (found) found.classList.add('active');
+  }
+  const titles = { home:'Dashboard', cheatsheet:'Cheat Sheet', quiz:'Smart Quiz', flashcards:'Flashcards',
+    chat:'AI Chat', explain:'Explain Concept', mnemonic:'Mnemonic', compare:'Compare Concepts',
+    summarize:'Summarize', formula:'Formula Finder', doubt:'Doubt Solver', plan:'Study Plan',
+    predictor:'Exam Predictor', pyq:'Previous Year Questions', interview:'Mock Interview',
+    mindmap:'Mind Map', challenge:'Daily Challenge', wordofday:'Word of Day', goals:'AI Goals',
+    ocr:'OCR Scan', groupnotes:'Group Notes', leaderboard:'Leaderboard', calc:'Calculator' };
+  document.getElementById('pageTitle').textContent = titles[id] || id;
+  if (window.innerWidth <= 900) document.getElementById('sidebar').classList.remove('open');
+}
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+function getLang() { return document.getElementById('langSelect').value; }
+function toast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'show ' + type;
+  setTimeout(() => t.className = '', 2500);
+}
+function setLoading(btnId, loading) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.disabled = loading;
+  btn.innerHTML = loading ? '<span class="spinner"></span> Loading...' : btn.dataset.orig || btn.innerHTML;
+  if (!loading && !btn.dataset.orig) return;
+  if (!btn.dataset.orig) btn.dataset.orig = btn.innerHTML;
+}
+function showOutput(id, text, visible=true) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  if (visible) el.classList.add('visible');
+}
+function updateStats() {
+  document.getElementById('statSubjects').textContent = document.getElementById('subjectSelect').options.length - 1;
+  document.getElementById('statQuizzes').textContent = stats.quizzes;
+  document.getElementById('statCards').textContent = stats.cards;
+  document.getElementById('statBest').textContent = stats.best;
+}
+function saveStats() { localStorage.setItem('studyai_stats', JSON.stringify(stats)); }
+
+// ── CHEAT SHEET ──
+async function submitCheatSheet(e) {
+  e.preventDefault();
+  const fd = new FormData();
+  fd.append('action', 'cheatsheet');
+  fd.append('subject_name', document.getElementById('csSubjectName').value);
+  fd.append('syllabus', document.getElementById('csFile').files[0]);
+  document.getElementById('csBtn').disabled = true;
+  document.getElementById('csBtnTxt').textContent = 'Generating...';
+  document.getElementById('csOutput').classList.remove('visible');
+  try {
+    const r = await fetch('/', { method: 'POST', body: fd });
+    const html = await r.text();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(html, 'text/html');
+    // Try to extract cheatsheet from response
+    const output = doc.querySelector('[id*="cheat"]') || doc.body;
+    // Actually parse the rendered result via a simpler approach
+    await fetchCheatViaJson(document.getElementById('csSubjectName').value, document.getElementById('csFile').files[0]);
+  } catch (err) {
+    toast('Error: ' + err.message, 'error');
+  }
+  document.getElementById('csBtn').disabled = false;
+  document.getElementById('csBtnTxt').textContent = '✨ Generate Cheat Sheet';
+}
+
+async function fetchCheatViaJson(subjectName, file) {
+  const fd = new FormData();
+  fd.append('action', 'cheatsheet');
+  fd.append('subject_name', subjectName);
+  fd.append('syllabus', file);
+  try {
+    const r = await fetch('/api/cheatsheet', { method: 'POST', body: fd });
+    if (!r.ok) {
+      // Fallback: use the normal form POST and parse HTML
+      showOutput('csOutput', 'Cheat sheet generated! Check the page content.', true);
+      return;
+    }
+    const data = await r.json();
+    showOutput('csOutput', data.cheatsheet || data.error, true);
+    // Add subject to dropdown
+    addSubjectToDropdown(subjectName);
+    toast('✅ Cheat sheet generated!', 'success');
+    stats.quizzes = (stats.quizzes || 0); saveStats(); updateStats();
+  } catch {
+    // Fallback — just submit and reload
+    const fd2 = new FormData();
+    fd2.append('action', 'cheatsheet'); fd2.append('subject_name', subjectName); fd2.append('syllabus', file);
+    const r2 = await fetch('/', { method: 'POST', body: fd2 });
+    const html = await r2.text();
+    const match = html.match(/id="cheatOutput"[^>]*>([\s\S]*?)<\/div>/);
+    if (match) showOutput('csOutput', match[1].replace(/<[^>]+>/g,''), true);
+    else showOutput('csOutput', 'Cheat sheet generated! Reload to see results.', true);
+    addSubjectToDropdown(subjectName);
+    toast('✅ Done!', 'success');
+  }
+}
+
+function addSubjectToDropdown(name) {
+  const sel = document.getElementById('subjectSelect');
+  for (let o of sel.options) if (o.value === name) return;
+  const opt = document.createElement('option');
+  opt.value = name; opt.textContent = name;
+  sel.appendChild(opt);
+  updateStats();
+}
+
+async function switchSubject(subject) {
+  if (!subject) return;
+  const r = await fetch('/switch_subject', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({subject}) });
+  const d = await r.json();
+  toast(d.message, d.success ? 'success' : 'error');
+}
+
+// ── QUIZ ──
+async function generateQuiz() {
+  document.getElementById('quizContainer').innerHTML = '<div style="text-align:center;padding:40px"><span class="spinner"></span><p style="margin-top:12px;color:var(--text2)">Generating quiz...</p></div>';
+  document.getElementById('quizScore').style.display = 'none';
+  document.getElementById('quizSubmitBtn').style.display = 'none';
+  quizData = []; quizAnswers = {};
+  try {
+    const r = await fetch('/generate_quiz', { method:'POST', headers:{'Content-Type':'application/json'}, body:'{}' });
+    const d = await r.json();
+    if (d.error) { document.getElementById('quizContainer').innerHTML = `<div class="card" style="text-align:center;color:var(--accent2)">${d.error}</div>`; return; }
+    quizData = d.questions;
+    renderQuiz();
+    document.getElementById('quizSubmitBtn').style.display = 'inline-flex';
+    stats.quizzes++; saveStats(); updateStats();
+  } catch(e) { document.getElementById('quizContainer').innerHTML = `<p style="color:var(--accent2)">Error: ${e.message}</p>`; }
+}
+
+function renderQuiz() {
+  const c = document.getElementById('quizContainer');
+  c.innerHTML = '';
+  quizData.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-q'; div.id = 'qq_' + i;
+    div.innerHTML = `<div class="qnum">Q${i+1} · ${q.type==='mcq'?'MCQ · 1 mark':'Written · 5 marks'}</div>
+      <div class="qtext">${q.question}</div>`;
+    if (q.type === 'mcq') {
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn'; btn.textContent = opt;
+        btn.onclick = () => selectMCQ(i, opt, btn, q.answer);
+        div.appendChild(btn);
+      });
+    } else {
+      div.innerHTML += `<textarea class="written-ans show" id="wa_${i}" placeholder="Write your answer here..." style="min-height:80px"></textarea>`;
+    }
+    const expDiv = document.createElement('div');
+    expDiv.id = 'exp_' + i; expDiv.style = 'display:none;margin-top:12px;padding:12px;background:rgba(62,207,142,0.08);border-radius:8px;font-size:13px;color:var(--accent3)';
+    div.appendChild(expDiv);
+    c.appendChild(div);
+  });
+}
+
+function selectMCQ(idx, val, btn, correct) {
+  const qq = document.getElementById('qq_' + idx);
+  qq.querySelectorAll('.option-btn').forEach(b => { b.disabled = true; b.classList.remove('correct','wrong'); });
+  btn.classList.add(val === correct ? 'correct' : 'wrong');
+  if (val !== correct) {
+    qq.querySelectorAll('.option-btn').forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+  }
+  quizAnswers[idx] = val;
+  document.getElementById('exp_' + idx).style.display = 'block';
+  document.getElementById('exp_' + idx).textContent = '💡 ' + (quizData[idx].explanation || '');
+}
+
+function submitQuiz() {
+  let correct = 0;
+  quizData.forEach((q, i) => {
+    if (q.type === 'written') {
+      const wa = document.getElementById('wa_' + i);
+      if (wa && wa.value.trim().length > 10) correct++;
+      document.getElementById('exp_' + i).style.display = 'block';
+      document.getElementById('exp_' + i).textContent = '📝 Model Answer: ' + (q.answer || '');
+    } else {
+      if (quizAnswers[i] === q.answer) correct++;
+    }
+  });
+  const pct = Math.round(correct / quizData.length * 100);
+  document.getElementById('scoreNum').textContent = correct + '/' + quizData.length;
+  document.getElementById('scoreMsg').textContent = pct >= 80 ? '🎉 Excellent!' : pct >= 60 ? '👍 Good job!' : '📚 Keep practicing!';
+  document.getElementById('quizScore').style.display = 'block';
+  if (pct > parseInt(stats.best || 0)) { stats.best = pct + '%'; saveStats(); updateStats(); }
+  fetch('/save_score', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({name:'Student', subject:'General', score: correct, total: quizData.length, pct}) });
+}
+
+// ── FLASHCARDS ──
+async function generateFlashcards() {
+  document.getElementById('fcCard').innerHTML = '<span class="spinner"></span>';
+  document.getElementById('fcGenBtn').disabled = true;
+  try {
+    const r = await fetch('/generate_flashcards', { method:'POST', headers:{'Content-Type':'application/json'}, body:'{}' });
+    const d = await r.json();
+    if (d.error) { showCard('Error: ' + d.error, false); return; }
+    flashcards = d.cards; fcIndex = 0; fcFlipped = false;
+    showCard(flashcards[0].front, false);
+    document.getElementById('fcCount').textContent = `1/${flashcards.length}`;
+    stats.cards += flashcards.length; saveStats(); updateStats();
+  } catch(e) { showCard('Error: ' + e.message, false); }
+  document.getElementById('fcGenBtn').disabled = false;
+}
+
+function showCard(text, isBack) {
+  const c = document.getElementById('fcCard');
+  c.innerHTML = `<div>
+    <div class="fc-side"><span class="badge ${isBack?'badge-orange':'badge-purple'}">${isBack?'Answer':'Question'}</span></div>
+    ${text}
+  </div>`;
+}
+function flipCard() {
+  if (!flashcards.length) return;
+  fcFlipped = !fcFlipped;
+  showCard(fcFlipped ? flashcards[fcIndex].back : flashcards[fcIndex].front, fcFlipped);
+}
+function nextCard() {
+  if (!flashcards.length) return;
+  fcIndex = (fcIndex+1) % flashcards.length; fcFlipped = false;
+  showCard(flashcards[fcIndex].front, false);
+  document.getElementById('fcCount').textContent = `${fcIndex+1}/${flashcards.length}`;
+}
+function prevCard() {
+  if (!flashcards.length) return;
+  fcIndex = (fcIndex-1+flashcards.length) % flashcards.length; fcFlipped = false;
+  showCard(flashcards[fcIndex].front, false);
+  document.getElementById('fcCount').textContent = `${fcIndex+1}/${flashcards.length}`;
+}
+
+// ── CHAT ──
+async function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const msg = inp.value.trim(); if (!msg) return;
+  appendChatMsg(msg, 'user'); inp.value = '';
+  const r = await fetch('/chat', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({message: msg, lang: getLang()}) });
+  const d = await r.json();
+  appendChatMsg(d.reply || d.error, 'bot');
+}
+function appendChatMsg(text, role) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + role;
+  div.innerHTML = `<div class="msg-avatar ${role==='bot'?'bot-av':'user-av'}">${role==='bot'?'🤖':'👤'}</div>
+    <div class="msg-bubble">${text}</div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ── EXPLAIN ──
+function setLevel(l, btn) {
+  explainLevel = l;
+  document.querySelectorAll('[data-level]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+async function explainConcept() {
+  const topic = document.getElementById('explainTopic').value.trim();
+  if (!topic) { toast('Enter a topic!', 'error'); return; }
+  const btn = document.getElementById('explainBtn'); btn.disabled=true; btn.textContent='Explaining...';
+  document.getElementById('explainOutput').classList.remove('visible');
+  const r = await fetch('/explain_concept', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({topic, level:explainLevel, lang:getLang()}) });
+  const d = await r.json();
+  showOutput('explainOutput', d.explanation || d.error);
+  btn.disabled=false; btn.textContent='💡 Explain Now';
+}
+
+// ── MNEMONIC ──
+async function createMnemonic() {
+  const topic = document.getElementById('mnemTopic').value.trim();
+  if (!topic) { toast('Enter a topic!', 'error'); return; }
+  const btn = document.getElementById('mnemBtn'); btn.disabled=true; btn.textContent='Creating...';
+  document.getElementById('mnemOutput').innerHTML = '';
+  const r = await fetch('/mnemonic', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({topic, lang:getLang()}) });
+  const d = await r.json();
+  if (d.mnemonic) {
+    const m = d.mnemonic;
+    document.getElementById('mnemOutput').innerHTML = `
+      <div class="mnem-block"><div class="mnem-label">Acronym</div><div class="mnem-text"><b>${m.acronym?.word||''}</b> — ${m.acronym?.expansion||''}</div></div>
+      <div class="mnem-block" style="border-color:var(--accent2)"><div class="mnem-label" style="color:var(--accent2)">Story</div><div class="mnem-text">${m.story||''}</div></div>
+      <div class="mnem-block" style="border-color:var(--accent3)"><div class="mnem-label" style="color:var(--accent3)">Rhyme</div><div class="mnem-text">${m.rhyme||''}</div></div>
+      <div class="mnem-block" style="border-color:#f0c27f"><div class="mnem-label" style="color:#f0c27f">Visual Image</div><div class="mnem-text">${m.visual||''}</div></div>
+      <div class="mnem-block"><div class="mnem-label">Quick Exam Tip</div><div class="mnem-text">${m.tip||''}</div></div>`;
+  } else {
+    document.getElementById('mnemOutput').innerHTML = `<p style="color:var(--accent2)">${d.error||'Failed'}</p>`;
+  }
+  btn.disabled=false; btn.textContent='🧠 Create Memory Tricks';
+}
+
+// ── COMPARE ──
+async function compareConceptsFn() {
+  const c1 = document.getElementById('cmp1').value.trim(), c2 = document.getElementById('cmp2').value.trim();
+  if (!c1||!c2) { toast('Enter both concepts!', 'error'); return; }
+  const btn = document.getElementById('cmpBtn'); btn.disabled=true; btn.textContent='Comparing...';
+  document.getElementById('cmpOutput').innerHTML = '';
+  const r = await fetch('/compare_concepts', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({concept1:c1, concept2:c2, lang:getLang()}) });
+  const d = await r.json();
+  if (d.comparison) {
+    const c = d.comparison;
+    const diffs = (c.key_differences||[]).map(k=>`<div class="diff-row"><span class="diff-aspect">${k.aspect}</span><span>${k.c1}</span><span style="color:var(--accent2)">${k.c2}</span></div>`).join('');
+    document.getElementById('cmpOutput').innerHTML = `
+      <div class="compare-grid">
+        <div class="compare-col">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent);font-size:16px;margin-bottom:10px">${c.concept1?.name||c1}</div>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:10px">${c.concept1?.definition||''}</p>
+          ${(c.concept1?.advantages||[]).map(a=>`<div style="font-size:13px;padding:4px 0;border-bottom:1px solid var(--border)">✅ ${a}</div>`).join('')}
+        </div>
+        <div class="compare-col">
+          <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent2);font-size:16px;margin-bottom:10px">${c.concept2?.name||c2}</div>
+          <p style="font-size:13px;color:var(--text2);margin-bottom:10px">${c.concept2?.definition||''}</p>
+          ${(c.concept2?.advantages||[]).map(a=>`<div style="font-size:13px;padding:4px 0;border-bottom:1px solid var(--border)">✅ ${a}</div>`).join('')}
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:14px 18px;font-weight:600;font-size:14px;border-bottom:1px solid var(--border)">Key Differences</div>
+        <div style="display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:0;padding:10px 18px;font-size:11px;color:var(--text3);border-bottom:1px solid var(--border)">
+          <span>ASPECT</span><span>${c1.toUpperCase()}</span><span>${c2.toUpperCase()}</span>
+        </div>
+        ${diffs}
+      </div>
+      ${c.memory_tip?`<div style="margin-top:16px;padding:14px 18px;background:rgba(124,106,247,0.08);border-radius:12px;font-size:14px;color:var(--accent)">💡 ${c.memory_tip}</div>`:''}`;
+  } else {
+    document.getElementById('cmpOutput').innerHTML = `<p style="color:var(--accent2)">${d.error||'Failed'}</p>`;
+  }
+  btn.disabled=false; btn.textContent='⚖️ Compare';
+}
+
+// ── SUMMARIZE ──
+function setSumStyle(s, btn) {
+  sumStyle = s;
+  document.querySelectorAll('[data-style]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+async function summarizeText() {
+  const text = document.getElementById('sumText').value.trim();
+  if (!text) { toast('Paste some text first!', 'error'); return; }
+  const btn = document.getElementById('sumBtn'); btn.disabled=true; btn.textContent='Summarizing...';
+  document.getElementById('sumOutput').classList.remove('visible');
+  const r = await fetch('/summarize_text', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({text, style:sumStyle, lang:getLang()}) });
+  const d = await r.json();
+  showOutput('sumOutput', d.summary || d.error);
+  btn.disabled=false; btn.textContent='📌 Summarize';
+}
+
+// ── FORMULA ──
+async function findFormulas() {
+  const subject = document.getElementById('formulaSubject').value.trim();
+  if (!subject) { toast('Enter a subject!', 'error'); return; }
+  const btn = document.getElementById('formulaBtn'); btn.disabled=true; btn.textContent='Searching...';
+  document.getElementById('formulaOutput').innerHTML = '<div style="text-align:center;padding:32px"><span class="spinner"></span></div>';
+  const r = await fetch('/formula_finder', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({subject}) });
+  const d = await r.json();
+  if (d.formulas) {
+    document.getElementById('formulaOutput').innerHTML = d.formulas.map(f => `
+      <div class="formula-card">
+        <div class="formula-name">${f.name}</div>
+        <div class="formula-eq">${f.formula}</div>
+        <div class="formula-meta">
+          ${f.unit ? `<span class="badge badge-gray" style="margin-right:6px">Unit: ${f.unit}</span>`:''}
+          <span style="color:var(--text2)">${f.use||''}</span><br>
+          ${f.example?`<span style="color:var(--text3);font-size:12px">📝 ${f.example}</span>`:''}
+        </div>
+      </div>`).join('');
+  } else {
+    document.getElementById('formulaOutput').innerHTML = `<p style="color:var(--accent2)">${d.error||'Failed'}</p>`;
+  }
+  btn.disabled=false; btn.textContent='🔍 Find Formulas';
+}
+
+// ── DOUBT ──
+async function solveDoubt() {
+  const doubt = document.getElementById('doubtText').value.trim();
+  if (!doubt) { toast('Enter your doubt!', 'error'); return; }
+  const btn = document.getElementById('doubtBtn'); btn.disabled=true; btn.textContent='Solving...';
+  document.getElementById('doubtOutput').classList.remove('visible');
+  const r = await fetch('/solve_doubt', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({doubt, lang:getLang()}) });
+  const d = await r.json();
+  showOutput('doubtOutput', d.answer || d.error);
+  btn.disabled=false; btn.textContent='🙋 Solve My Doubt';
+}
+
+// ── PLAN ──
+async function generatePlan() {
+  const exam_date = document.getElementById('planDate').value;
+  const hours = document.getElementById('planHours').value;
+  if (!exam_date) { toast('Select exam date!', 'error'); return; }
+  const btn = document.getElementById('planBtn'); btn.disabled=true; btn.textContent='Planning...';
+  document.getElementById('planOutput').innerHTML = '<div style="text-align:center;padding:32px"><span class="spinner"></span></div>';
+  const r = await fetch('/generate_plan', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({exam_date, hours}) });
+  const d = await r.json();
+  if (d.plan) {
+    document.getElementById('planOutput').innerHTML = d.plan.map((p,i) => `
+      <div class="plan-day">
+        <div class="plan-daynum">${i+1}</div>
+        <div class="plan-body">
+          <div class="plan-date">📅 ${p.date||''} · ⏱️ ${p.hours||3} hrs</div>
+          <div class="plan-topics">${(p.topics||[]).join(' · ')}</div>
+          ${p.tip?`<div class="plan-tip">💡 ${p.tip}</div>`:''}
+        </div>
+      </div>`).join('');
+  } else {
+    document.getElementById('planOutput').innerHTML = `<p style="color:var(--accent2)">${d.error||'Failed'}</p>`;
+  }
+  btn.disabled=false; btn.textContent='📅 Generate Study Plan';
+}
+
+// ── PREDICTOR ──
+async function predictExam() {
+  const subject = document.getElementById('predSubject').value.trim();
+  const exam_type = document.getElementById('predType').value;
+  if (!subject) { toast('Enter subject!', 'error'); return; }
+  const btn = document.getElementById('predBtn'); btn.disabled=true; btn.textContent='Predicting...';
+  document.getElementById('predOutput').innerHTML = '<div style="text-align:center;padding:32px"><span class="spinner"></span></div>';
+  const r = await fetch('/exam_predictor', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({subject, exam_type}) });
+  const d = await r.json();
+  if (d.prediction) {
+    const p = d.prediction;
+    const hotHtml = (p.hot_topics||[]).map(t=>`
+      <div class="hot-topic">
+        <div class="topic-pct">
+          <div>${t.probability||''}</div>
+          <div class="pct-bar"><div class="pct-fill" style="width:${parseInt(t.probability)||70}%"></div></div>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px;margin-bottom:4px">${t.topic}</div>
+          <div style="font-size:13px;color:var(--text2)">${t.reason||''}</div>
+        </div>
+        <div class="badge badge-orange">${t.expected_marks||''} marks</div>
+      </div>`).join('');
+    const sureHtml = (p.sure_shot||[]).map(q=>`
+      <div style="padding:10px 0;border-bottom:1px solid var(--border);font-size:14px">
+        🎯 ${q.question} <span class="badge badge-green" style="margin-left:8px">${q.marks}m</span>
+      </div>`).join('');
+    document.getElementById('predOutput').innerHTML = `
+      <div style="margin-bottom:24px"><div class="card-title">🔥 Hot Topics</div>${hotHtml}</div>
+      ${sureHtml ? `<div class="card" style="margin-bottom:16px"><div class="card-title">✅ Sure-Shot Questions</div>${sureHtml}</div>`:'' }
+      ${p.strategy?`<div style="padding:16px;background:rgba(62,207,142,0.08);border-radius:12px;border-left:3px solid var(--accent3)"><div style="font-size:12px;color:var(--accent3);margin-bottom:6px">STRATEGY</div><div style="font-size:14px;color:var(--text)">${p.strategy}</div></div>`:''}`;
+  } else {
+    document.getElementById('predOutput').innerHTML = `<p style="color:var(--accent2)">${d.error||'Failed'}</p>`;
+  }
+  btn.disabled=false; btn.textContent='🎯 Predict Hot Topics';
+}
+
+// ── PYQ ──
+async function loadPyq() {
+  const subject = document.getElementById('pyqSubject').value.trim();
+  if (!subject) { toast('Enter subject!', 'error'); return; }
+  const btn = document.getElementById('pyqBtn'); btn.disabled=true; btn.textContent='Loading...';
+  document.getElementById('pyqOutput').innerHTML = '<div style="text-align:center;padding:32px"><span class="spinner"></span></div>';
+  const r = await fetch('/prev_year_questions', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({subject}) });
+  const d = await r.json();
+  if (d.questions) {
+    document.getElementById('pyqOutput').innerHTML = d.questions.map(q=>`
+      <div class="pyq-item">
+        <div class="pyq-header">
+          <span class="pyq-year">${q.year||'20XX'}</span>
+          <span class="badge badge-purple">${q.type||'MCQ'}</span>
+          <span class="badge badge-gray">${q.marks||2} marks</span>
+        </div>
+        <div class="pyq-q">${q.question}</div>
+        <div class="pyq-ans">✅ ${q.answer||''}</div>
+      </div>`).join('');
+  } else {
+    document.getElementById('pyqOutput').innerHTML = `<p style="color:var(--accent2)">${d.error||'Failed'}</p>`;
+  }
+  btn.disabled=false; btn.textContent='📥 Load Questions';
+}
+
+// ── INTERVIEW ──
+async function startInterview() {
+  const subject = document.getElementById('intSubject').value.trim();
+  if (!subject) { toast('Enter subject!', 'error'); return; }
+  const btn = document.getElementById('intStartBtn'); btn.disabled=true; btn.textContent='Starting...';
+  interviewSession = 'sess_' + Date.now();
+  const r = await fetch('/mock_interview', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({action:'start', subject, session_id:interviewSession, lang:getLang()}) });
+  const d = await r.json();
+  document.getElementById('interviewBox').innerHTML = `<div class="int-q">🎤 ${d.question||d.error}</div>`;
+  document.getElementById('intAnswerArea').style.display = 'block';
+  document.getElementById('intAnswer').value = '';
+  btn.disabled=false; btn.textContent='🎤 Start Interview';
+}
+
+async function submitInterviewAnswer() {
+  const answer = document.getElementById('intAnswer').value.trim();
+  if (!answer) { toast('Write your answer!', 'error'); return; }
+  const subject = document.getElementById('intSubject').value;
+  const r = await fetch('/mock_interview', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({action:'answer', answer, subject, session_id:interviewSession, lang:getLang()}) });
+  const d = await r.json();
+  const box = document.getElementById('interviewBox');
+  box.innerHTML = `
+    ${d.feedback ? `<div class="int-fb">💬 ${d.feedback}</div>` : ''}
+    ${d.next_question ? `<div class="int-q" style="margin-top:16px">🎤 ${d.next_question}</div>` : ''}
+    ${d.error ? `<p style="color:var(--accent2)">${d.error}</p>` : ''}`;
+  document.getElementById('intAnswer').value = '';
+}
+
+// ── MIND MAP ──
+async function generateMindMap() {
+  const topic = document.getElementById('mmTopic').value.trim();
+  if (!topic) { toast('Enter a topic!', 'error'); return; }
+  const btn = document.getElementById('mmBtn'); btn.disabled=true; btn.textContent='Mapping...';
+  const r = await fetch('/generate_mindmap', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({topic}) });
+  const d = await r.json();
+  if (d.mindmap) renderMindMap(d.mindmap);
+  else toast('Mind map failed', 'error');
+  btn.disabled=false; btn.textContent='🗺️ Generate';
+}
+
+function renderMindMap(data) {
+  const svg = document.getElementById('mindmapSvg');
+  const W = 700, H = 340, cx = W/2, cy = H/2;
+  const colors = ['#7c6af7','#f97052','#3ecf8e','#f0c27f','#e57de8','#5bb8f5'];
+  const branches = data.branches || [];
+  let paths = '', nodes = '';
+  branches.forEach((b, i) => {
+    const angle = (i / branches.length) * 2 * Math.PI - Math.PI/2;
+    const bx = cx + Math.cos(angle)*160, by = cy + Math.sin(angle)*110;
+    const col = b.color || colors[i % colors.length];
+    paths += `<line x1="${cx}" y1="${cy}" x2="${bx}" y2="${by}" stroke="${col}" stroke-width="2" stroke-opacity="0.5"/>`;
+    nodes += `<rect x="${bx-55}" y="${by-18}" width="110" height="36" rx="18" fill="${col}22" stroke="${col}" stroke-width="1.5"/>`;
+    nodes += `<text x="${bx}" y="${by+5}" text-anchor="middle" fill="${col}" font-size="12" font-family="DM Sans,sans-serif" font-weight="500">${b.name}</text>`;
+    (b.sub||[]).forEach((s, j) => {
+      const sa = angle + (j - (b.sub.length-1)/2) * 0.4;
+      const sx = bx + Math.cos(sa)*90, sy = by + Math.sin(sa)*70;
+      paths += `<line x1="${bx}" y1="${by}" x2="${sx}" y2="${sy}" stroke="${col}" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="4,3"/>`;
+      nodes += `<text x="${sx}" y="${sy+4}" text-anchor="middle" fill="${col}" fill-opacity="0.8" font-size="10" font-family="DM Sans,sans-serif">${s}</text>`;
+    });
+  });
+  svg.innerHTML = `<rect width="700" height="340" fill="transparent"/>
+    ${paths}
+    <ellipse cx="${cx}" cy="${cy}" rx="70" ry="36" fill="#7c6af722" stroke="#7c6af7" stroke-width="2"/>
+    <text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#9d8ff0" font-size="13" font-family="Syne,sans-serif" font-weight="700">${data.center||''}</text>
+    ${nodes}`;
+}
+
+// ── CHALLENGE ──
+async function loadChallenge(difficulty='medium') {
+  document.getElementById('challengeOutput').innerHTML = '<div style="text-align:center;padding:32px"><span class="spinner"></span></div>';
+  const r = await fetch('/daily_challenge', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({difficulty}) });
+  const d = await r.json();
+  if (d.challenge) {
+    const c = d.challenge;
+    const optsHtml = c.type === 'mcq' && c.options ?
+      c.options.map(o=>`<button class="option-btn" onclick="checkChallenge(this,'${o.replace(/'/g,"\\'")}','${(c.answer||'').replace(/'/g,"\\'")}',this.parentNode)">${o}</button>`).join('') :
+      `<textarea id="challengeAns" style="min-height:80px;margin-top:12px" placeholder="Write your answer..."></textarea>
+       <button class="btn btn-primary" style="margin-top:8px" onclick="document.getElementById('chalExp').style.display='block'">Submit</button>`;
+    document.getElementById('challengeOutput').innerHTML = `
+      <div class="challenge-card">
+        <div class="xp-badge">⚡ +${c.xp||50} XP · ${difficulty.toUpperCase()}</div>
+        <div style="font-size:16px;font-weight:500;margin-bottom:16px">${c.question}</div>
+        <div id="chalOpts">${optsHtml}</div>
+        <div id="chalExp" style="display:none;margin-top:16px;padding:14px;background:rgba(62,207,142,0.1);border-radius:12px">
+          <div style="font-size:13px;color:var(--accent3);margin-bottom:6px">✅ Answer: ${c.answer}</div>
+          <div style="font-size:13px;color:var(--text2)">${c.explanation||''}</div>
+          ${c.fun_fact?`<div style="margin-top:8px;font-size:12px;color:var(--accent)">💡 Fun fact: ${c.fun_fact}</div>`:''}
+        </div>
+      </div>
+      ${c.hint?`<p style="font-size:13px;color:var(--text3)">💭 Hint: ${c.hint}</p>`:''}`;
+  } else {
+    document.getElementById('challengeOutput').innerHTML = `<p style="color:var(--accent2)">${d.error||'Failed'}</p>`;
+  }
+}
+function checkChallenge(btn, val, correct, container) {
+  container.querySelectorAll('.option-btn').forEach(b => { b.disabled=true; });
+  btn.classList.add(val===correct ? 'correct':'wrong');
+  if (val!==correct) container.querySelectorAll('.option-btn').forEach(b=>{ if(b.textContent.trim()===correct)b.classList.add('correct'); });
+  document.getElementById('chalExp').style.display = 'block';
+}
+
+// ── WORD OF DAY ──
+async function loadWordOfDay() {
+  const word = document.getElementById('wodInput').value.trim();
+  const btn = document.getElementById('wodBtn'); btn.disabled=true; btn.textContent='Loading...';
+  document.getElementById('wodOutput').innerHTML = '<div style="text-align:center;padding:32px"><span class="spinner"></span></div>';
+  const r = await fetch('/word_of_day', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({word, lang:getLang()}) });
+  const d = await r.json();
+  if (d.word_data) {
+    const w = d.word_data;
+    document.getElementById('wodOutput').innerHTML = `
+      <div class="word-card">
+        <div class="word-main">${w.word||''}</div>
+        <div class="word-pron">${w.pronunciation||''}</div>
+        <div class="word-type"><span class="badge badge-purple">${w.type||'word'}</span></div>
+        <div class="word-meaning">${w.meaning||''}</div>
+        <div class="word-example">"${w.example||''}"</div>
+      </div>
+      <div class="grid-2">
+        <div class="card card-sm">
+          <div class="card-title" style="font-size:13px">Synonyms</div>
+          <p style="font-size:14px;color:var(--accent)">${w.synonyms||'—'}</p>
+        </div>
+        <div class="card card-sm">
+          <div class="card-title" style="font-size:13px">Antonyms</div>
+          <p style="font-size:14px;color:var(--accent2)">${w.antonyms||'—'}</p>
+        </div>
+      </div>
+      ${w.memory_trick ? `<div style="margin-top:16px;padding:14px;background:rgba(124,106,247,0.08);border-radius:12px;border-left:3px solid var(--accent)">
+        <div style="font-size:11px;color:var(--accent);margin-bottom:6px">MEMORY TRICK</div>
+        <div style="font-size:14px">${w.memory_trick}</div></div>`:'' }
+      ${w.origin ? `<p style="font-size:13px;color:var(--text3);margin-top:12px">📜 Origin: ${w.origin}</p>`:''}`;
+  } else {
+    document.getElementById('wodOutput').innerHTML = `<p style="color:var(--accent2)">${d.error||'Failed'}</p>`;
+  }
+  btn.disabled=false; btn.textContent='📖 Get Word';
+}
+
+// ── AI GOALS ──
+async function generateGoals() {
+  const goal = document.getElementById('goalText').value.trim();
+  const days = document.getElementById('goalDays').value;
+  if (!goal) { toast('Enter your goal!', 'error'); return; }
+  const btn = document.getElementById('goalBtn'); btn.disabled=true; btn.textContent='Planning...';
+  document.getElementById('goalOutput').innerHTML = '<div style="text-align:center;padding:32px"><span class="spinner"></span></div>';
+  const r = await fetch('/ai_goals', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({goal, days}) });
+  const d = await r.json();
+  if (d.plan) {
+    const p = d.plan;
+    const milestones = (p.milestones||[]).map(m=>`
+      <div class="plan-day">
+        <div class="plan-daynum">W${m.week}</div>
+        <div class="plan-body">
+          <div class="plan-topics">${m.target}</div>
+          <div style="font-size:13px;color:var(--text2);margin:6px 0">${(m.tasks||[]).join(' · ')}</div>
+          <div class="plan-tip">💡 ${m.tips||''}</div>
+        </div>
+      </div>`).join('');
+    document.getElementById('goalOutput').innerHTML = `
+      ${milestones}
+      ${p.daily_habits?.length?`<div class="card" style="margin-top:16px"><div class="card-title">🌅 Daily Habits</div>${(p.daily_habits).map(h=>`<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:14px">✅ ${h}</div>`).join('')}</div>`:''}
+      ${p.success_tips?.length?`<div class="card" style="margin-top:16px"><div class="card-title">⭐ Success Tips</div>${(p.success_tips).map(t=>`<div style="padding:8px 0;font-size:14px;color:var(--text2)">→ ${t}</div>`).join('')}</div>`:''}`;
+  } else {
+    document.getElementById('goalOutput').innerHTML = `<p style="color:var(--accent2)">${d.error||'Failed'}</p>`;
+  }
+  btn.disabled=false; btn.textContent='🚀 Create My Plan';
+}
+
+// ── OCR ──
+async function scanOcr(input) {
+  const file = input.files[0]; if (!file) return;
+  document.getElementById('ocrDrop').innerHTML = `<span class="spinner"></span><div style="margin-top:12px">Scanning...</div>`;
+  const fd = new FormData(); fd.append('image', file);
+  const r = await fetch('/ocr_scan', { method:'POST', body: fd });
+  const d = await r.json();
+  showOutput('ocrOutput', d.text || d.error);
+  document.getElementById('ocrDrop').innerHTML = `<span class="ico">📷</span><div>Click to upload another image</div>`;
+}
+
+// ── GROUP NOTES ──
+async function postGroupNote() {
+  const name = document.getElementById('gnName').value.trim() || 'Anonymous';
+  const note = document.getElementById('gnNote').value.trim();
+  const subject = document.getElementById('gnSubject').value.trim() || 'General';
+  if (!note) { toast('Write a note!', 'error'); return; }
+  const r = await fetch('/group_notes', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({name, note, subject}) });
+  const d = await r.json();
+  if (d.success) { toast('Note shared!', 'success'); document.getElementById('gnNote').value=''; loadGroupNotes(); }
+}
+
+async function loadGroupNotes() {
+  const r = await fetch('/group_notes');
+  const d = await r.json();
+  if (d.notes) {
+    document.getElementById('gnOutput').innerHTML = d.notes.map(n=>`
+      <div class="note-item">
+        <div class="note-header">
+          <div class="note-avatar">${n.name?n.name[0].toUpperCase():'A'}</div>
+          <div class="note-name">${n.name||'Anonymous'}</div>
+          <div class="note-time">${n.time||''}</div>
+        </div>
+        <div class="note-text">${n.note}</div>
+        <div class="note-subj">${n.subject}</div>
+      </div>`).join('') || '<p style="color:var(--text3)">No notes yet</p>';
+  }
+}
+
+// ── LEADERBOARD ──
+async function loadLeaderboard() {
+  const r = await fetch('/get_leaderboard');
+  const d = await r.json();
+  const rankClass = i => i===0?'gold':i===1?'silver':i===2?'bronze':'';
+  document.getElementById('lbOutput').innerHTML = d.scores.length ?
+    d.scores.map((s,i)=>`
+      <div class="lb-row">
+        <div class="lb-rank ${rankClass(i)}">${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</div>
+        <div><div class="lb-name">${s.name||'Student'}</div><div class="lb-subject">${s.subject||''}</div></div>
+        <div class="lb-pct">${s.pct||0}%</div>
+      </div>`).join('') :
+    '<div style="padding:32px;text-align:center;color:var(--text3)">No scores yet. Take a quiz!</div>';
+}
+
+// ── CALCULATOR ──
+function calculateMarks() {
+  const subject = document.getElementById('calcSubject').value || 'Subject';
+  const marks = parseInt(document.getElementById('calcMarks').value);
+  const chaps = parseInt(document.getElementById('calcChaps').value);
+  if (!marks || !chaps) { toast('Fill all fields!', 'error'); return; }
+  document.getElementById('crSubject').textContent = subject;
+  document.getElementById('crPass').textContent = Math.ceil(marks * 0.35);
+  document.getElementById('crTotal').textContent = marks;
+  document.getElementById('crChaps').textContent = Math.ceil(chaps / 2);
+  document.getElementById('crDist').textContent = Math.ceil(marks * 0.75);
+  document.getElementById('calcResult').classList.add('visible');
+}
+
+// ── INIT ──
+window.onload = () => {
+  loadLeaderboard();
+  loadGroupNotes();
+  updateStats();
+  // Set today's date as default
+  document.getElementById('planDate').value = new Date().toISOString().split('T')[0];
+};
+</script>
+</body>
+</html>
